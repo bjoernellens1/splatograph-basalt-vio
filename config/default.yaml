@@ -1,0 +1,11 @@
+left_image_topic: /oak/left/image_raw
+right_image_topic: /oak/right/image_raw
+imu_topic: /oak/imu/data
+odom_topic: /slam/odom
+status_topic: /slam/status
+keypoint_ratio_topic: /slam/keypoint_ratio
+odom_frame: odom
+base_frame: base_link
+publish_transform: true
+publish_cloud: false
+publish_images: false

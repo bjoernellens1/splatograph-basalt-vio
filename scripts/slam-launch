@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+source /opt/ros/${ROS_DISTRO:-jazzy}/setup.bash
+source /opt/basalt_ws/install/setup.bash
+
+SHARE_DIR=$(ros2 pkg prefix basalt_ros2)/share/basalt_ros2
+
+CALIB_PATH=${CALIB_PATH:-${BASALT_CALIB_PATH:-${SHARE_DIR}/config/calibration/calibration.yaml}}
+CONFIG_PATH=${CONFIG_PATH:-${BASALT_CONFIG_PATH:-${SHARE_DIR}/config/basalt_ros2/vio_config.yaml}}
+LEFT_IMAGE_TOPIC=${LEFT_IMAGE_TOPIC:-/oak/left/image_raw}
+RIGHT_IMAGE_TOPIC=${RIGHT_IMAGE_TOPIC:-/oak/right/image_raw}
+IMU_TOPIC=${IMU_TOPIC:-/oak/imu/data}
+ODOM_FRAME=${ODOM_FRAME:-odom}
+BASE_FRAME=${BASE_FRAME:-base_link}
+THREAD_LIMIT=${THREAD_LIMIT:-0}
+PUBLISH_CLOUD=${PUBLISH_CLOUD:-false}
+PUBLISH_IMAGES=${PUBLISH_IMAGES:-false}
+PUBLISH_TRANSFORM=${PUBLISH_TRANSFORM:-true}
+ODOM_TOPIC=${ODOM_TOPIC:-/slam/odom}
+STATUS_TOPIC=${STATUS_TOPIC:-/slam/status}
+KEYPOINT_RATIO_TOPIC=${KEYPOINT_RATIO_TOPIC:-/slam/keypoint_ratio}
+
+exec ros2 run basalt_ros2 visual_odometry_node --ros-args \
+  -p calib_path:="${CALIB_PATH}" \
+  -p config_path:="${CONFIG_PATH}" \
+  -p left_image_topic:="${LEFT_IMAGE_TOPIC}" \
+  -p right_image_topic:="${RIGHT_IMAGE_TOPIC}" \
+  -p imu_topic:="${IMU_TOPIC}" \
+  -p odom_frame:="${ODOM_FRAME}" \
+  -p base_frame:="${BASE_FRAME}" \
+  -p thread_limit:="${THREAD_LIMIT}" \
+  -p publish_cloud:="${PUBLISH_CLOUD}" \
+  -p publish_images:="${PUBLISH_IMAGES}" \
+  -p publish_transform:="${PUBLISH_TRANSFORM}" \
+  -r odometry:="${ODOM_TOPIC}" \
+  -r basalt_vio/status:="${STATUS_TOPIC}" \
+  -r basalt_vio/keypoint_ratio:="${KEYPOINT_RATIO_TOPIC}" \
+  "$@"
