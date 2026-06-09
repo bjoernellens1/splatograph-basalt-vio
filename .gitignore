@@ -1,0 +1,8 @@
+bags/
+output/
+*.bag
+*.db3
+*.mcap
+build/
+install/
+log/
