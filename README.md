@@ -77,6 +77,13 @@ docker compose up slam
 - Platform: `linux/amd64`
 - Runtime policy: CPU/AMD-compatible, no NVIDIA runtime dependency
 
+## Ecosystem
+
+This is part of the **Splatograph** streaming 3DGS stack. See
+[bjoernellens1/splatograph/docs/ECOSYSTEM_CONTRIBUTIONS.md](https://github.com/bjoernellens1/splatograph/blob/main/docs/ECOSYSTEM_CONTRIBUTIONS.md)
+for the full dependency graph, per-repo contributions, and AMD/ROCm
+(gfx1151) + NVIDIA/CUDA port notes.
+
 ## Smoke Test
 
 ```bash
